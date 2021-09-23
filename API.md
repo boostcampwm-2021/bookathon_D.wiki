@@ -38,6 +38,7 @@ body
 requests
 
 ```
+body
 {
     'name': <유저 이름>,
     'password': <유저 비밀번호>
@@ -47,7 +48,6 @@ requests
 response
 
 ```
-body
 {
     'status': 'success'
 }
