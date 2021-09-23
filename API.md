@@ -88,7 +88,154 @@ body
 
 로그아웃합니다. 세션 정보도 삭제합니다.
 
-## 타이머 입력 POST
+## Timer
 
-- 타이머 정지시 누적시간 받기
+### Post /timers 
+타이머 시간 기록 api입니다. 
 
+requests
+
+```json
+{"time":12333,"task":"부캠 미션1"}
+```
+
+response
+
+```json
+body
+{
+  "total": 212333,
+  "today": 212333,
+  "timelog": [
+    {
+      "2021-09-23T22:45:52.672Z": {
+        "time": 100000,
+        "task": null
+      }
+    },
+    {
+      "2021-09-23T22:47:37.486Z": {
+        "time": 100000,
+        "task": null
+      }
+    },
+    {
+      "2021-09-23T22:47:59.765Z": {
+        "time": 12333,
+        "task": "부캠 미션1"
+      }
+    }
+  ]
+}
+```
+
+### Get /timers 
+타이머 시간 api입니다. 
+
+response
+
+```json
+body
+{
+  "total": 212333,
+  "today": 212333,
+  "timelog": [
+    {
+      "2021-09-23T22:45:52.672Z": {
+        "time": 100000,
+        "task": null
+      }
+    },
+    {
+      "2021-09-23T22:47:37.486Z": {
+        "time": 100000,
+        "task": null
+      }
+    },
+    {
+      "2021-09-23T22:47:59.765Z": {
+        "time": 12333,
+        "task": "부캠 미션1"
+      }
+    }
+  ]
+}
+```
+
+### Get /timers/daily
+잔디 랜더링용 타이머 로그입니다.
+
+response
+
+```json
+body
+[
+  {
+    "2021-09-23T22:45:52.672Z": {
+      "time": 100000,
+      "task": null
+    }
+  },
+  {
+    "2021-09-23T22:47:37.486Z": {
+      "time": 100000,
+      "task": null
+    }
+  },
+  {
+    "2021-09-23T22:47:59.765Z": {
+      "time": 12333,
+      "task": "부캠 미션1"
+    }
+  }
+]
+```
+
+## Tasks
+
+### POST /tasks
+작업 종류 추가 api
+
+requests
+
+```json
+{"task":"부캠미션5"}
+```
+
+response
+
+```json
+{
+  "tasklist": [
+    "부캠미션4",
+    "부캠미션5"
+  ]
+}
+```
+
+### GET /tasks
+
+response
+
+```json
+{
+  "tasklist": [
+    "부캠미션4",
+    "부캠미션5"
+  ]
+}
+```
+### DELETE /tasks
+requests
+
+```json
+{"task":"부캠미션5"}
+```
+
+response
+
+```json
+{
+  "msg": "success"
+}
+```
