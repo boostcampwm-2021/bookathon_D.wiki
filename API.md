@@ -31,7 +31,7 @@ body
 }
 ```
 
-## POST users/login
+### POST users/login
 
 세션을 사용하여 로그인합니다.
 
@@ -60,7 +60,7 @@ response
 }
 ```
 
-## POST users/logout
+### POST users/logout
 
 requests
 
