@@ -162,6 +162,41 @@ body
 }
 ```
 
+### Get /timers/top?limit={n}
+토탈 누적시간 상위 n명의 total time을 반환하는 api입니다. 
+ex) http://localhost:30000/timers/top?limit=6
+response
+
+```json
+body
+[
+  {
+    "name": "test",
+    "total": 224666
+  },
+  {
+    "name": "usertest",
+    "total": 12333
+  },
+  {
+    "name": "name1",
+    "total": 0
+  },
+  {
+    "name": "name2",
+    "total": 0
+  },
+  {
+    "name": "aaaa",
+    "total": 0
+  },
+  {
+    "name": "user6",
+    "total": 0
+  }
+]
+```
+
 ### Get /timers/daily
 잔디 랜더링용 타이머 로그입니다.
 
